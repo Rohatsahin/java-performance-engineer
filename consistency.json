@@ -1,0 +1,41 @@
+{
+ "forbid": [
+  {
+   "id": "heapdump-heap-only",
+   "pattern": "HeapDumpOnOutOfMemoryError`? (is documented for|fires|applies) only (for|to) (Java )?heap exhaustion[^.]*not for the other kinds",
+   "why": "HotSpot also dumps on a Metaspace OOME (metaspace.cpp, jdk-25-ga); state the documented scope and tell the reader to verify other kinds"
+  },
+  {
+   "id": "shares-as-hard-limit",
+   "pattern": "(?i)cpu shares[^.]{0,60}(are|is) treated as a hard limit(?![^.]{0,80}(JDK 10|older|removed))",
+   "why": "JDK-8281181 removed that behavior in JDK 19; any statement must be scoped to JDK 10-18"
+  }
+ ],
+ "values": [
+  {
+   "id": "max-ram-percentage-default",
+   "pattern": "`MaxRAMPercentage` (?:default|defaults to) (\\d+(?:\\.\\d+)?)",
+   "allowed": ["25", "25.0"]
+  },
+  {
+   "id": "code-cache-default-mb",
+   "pattern": "[Cc]ode cache (?:max )?(?:default )?(\\d+) MB",
+   "allowed": ["240", "48"]
+  },
+  {
+   "id": "initial-ram-percentage-default",
+   "pattern": "`InitialRAMPercentage` (?:default|defaults to) (\\d+(?:\\.\\d+)?)",
+   "allowed": ["1.5625", "0.0", "0"]
+  },
+  {
+   "id": "g1-reserve-percent-default",
+   "pattern": "`G1ReservePercent` \\(default (\\d+)\\)",
+   "allowed": ["10"]
+  },
+  {
+   "id": "g1-ihop-default",
+   "pattern": "InitiatingHeapOccupancyPercent`[^.]{0,120}\\(default (\\d+)\\)",
+   "allowed": ["45"]
+  }
+ ]
+}
